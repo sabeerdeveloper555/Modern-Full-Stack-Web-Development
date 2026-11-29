@@ -1682,3 +1682,792 @@ if (condition) {
 ```
 
 These are the main React fundamentals covered so far.
+
+---
+
+# 36. Rendering Lists
+
+## What is Rendering Lists?
+
+Rendering lists means using JavaScript arrays to create multiple JSX elements in React.
+
+Instead of manually writing multiple elements, we can store data in an array and use `.map()` to render them.
+
+### Simple Definition
+
+> Rendering lists means displaying multiple UI elements from an array of data.
+
+---
+
+# 37. Rendering a List with `.map()`
+
+Example:
+
+```jsx
+function CourseList() {
+  const courses = ["HTML", "CSS", "JavaScript", "React"];
+
+  return (
+    <>
+      <h1>Course List</h1>
+
+      {courses.map((course) => {
+        return <h3 key={course}>{course}</h3>;
+      })}
+    </>
+  );
+}
+```
+
+### How Does It Work?
+
+- `courses` is an array containing course names.
+- `.map()` loops through the array and processes each item.
+- `course` represents the current item.
+- Each item is returned as a JSX element.
+
+### Simple Flow
+
+```text
+courses Array
+      ↓
+    .map()
+      ↓
+Current Course
+      ↓
+   JSX Element
+      ↓
+     Screen
+```
+
+### Important JavaScript Concept
+
+The `.map()` method returns a new array. It does not modify the original array.
+
+---
+
+# 38. Understanding the `key` Prop
+
+When rendering lists in React, every list item needs a unique `key`.
+
+### Simple Definition
+
+> A key is a unique identifier that helps React identify each item in a list.
+
+Example:
+
+```jsx
+{courses.map((course) => {
+  return <h3 key={course}>{course}</h3>;
+})}
+```
+
+Here:
+
+```jsx
+key={course}
+```
+
+gives each course a unique identity.
+
+The `key` is used internally by React. It is not displayed to the user.
+
+---
+
+# 39. Why Do We Need `key`?
+
+Imagine a student list:
+
+```text
+Student ID 101 → Sabeer
+Student ID 102 → Ahmed
+Student ID 103 → Bazil
+Student ID 104 → Omer
+```
+
+Each student has a unique ID.
+
+Similarly, React uses keys to identify list items when items are added, removed, or changed.
+
+### Best Practice
+
+If your data contains a unique ID, use that ID as the key.
+
+```jsx
+key={student.id}
+```
+
+Example:
+
+```jsx
+const students = [
+  { id: 101, name: "Sabeer" },
+  { id: 102, name: "Ahmed" },
+];
+```
+
+```jsx
+{students.map((student) => {
+  return <h3 key={student.id}>{student.name}</h3>;
+})}
+```
+
+**Remember:** Avoid using array indexes as keys when list items can be reordered, inserted, or deleted. Prefer stable unique IDs.
+
+---
+
+# 40. Rendering an Array of Objects
+
+In real-world applications, data is usually stored as an array of objects instead of a simple array of strings.
+
+Example:
+
+```jsx
+const students = [
+  { id: 101, name: "Sabeer", course: "HTML" },
+  { id: 102, name: "Ahmed", course: "CSS" },
+  { id: 103, name: "Bazil", course: "JavaScript" },
+  { id: 104, name: "Omer", course: "React" },
+];
+```
+
+We can use `.map()` to render these objects:
+
+```jsx
+function StudentList() {
+  const students = [
+    { id: 101, name: "Sabeer", course: "HTML" },
+    { id: 102, name: "Ahmed", course: "CSS" },
+    { id: 103, name: "Bazil", course: "JavaScript" },
+    { id: 104, name: "Omer", course: "React" },
+  ];
+
+  return (
+    <div className="student-container">
+      <h1 className="student-heading">Student List</h1>
+
+      <div className="student-list">
+        {students.map((student) => {
+          return (
+            <div className="student-card" key={student.id}>
+              <h3 className="student-name">{student.name}</h3>
+              <p className="student-course">{student.course}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+```
+
+### Understanding Dot Notation
+
+Inside `.map()`:
+
+```jsx
+student
+```
+
+represents the current object.
+
+We can access its properties using dot notation:
+
+```jsx
+student.id
+student.name
+student.course
+```
+
+---
+
+# 41. Student List CSS Practice
+
+We practiced styling the rendered student list using CSS Grid and individual cards.
+
+Example:
+
+```css
+.student-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.student-heading {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.student-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.student-card {
+  background-color: aliceblue;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #b2b2b3;
+}
+
+.student-name {
+  font-size: 20px;
+}
+
+.student-course {
+  color: #666;
+  font-size: 14px;
+}
+```
+
+### Important CSS Concept
+
+The parent controls the layout:
+
+```css
+.student-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+```
+
+The child controls the appearance of each card:
+
+```css
+.student-card {
+  padding: 20px;
+  border-radius: 10px;
+}
+```
+
+---
+
+# 42. Rendering a Product List
+
+We practiced the same list-rendering concept with products.
+
+Each product was stored as an object:
+
+```jsx
+const products = [
+  {
+    id: 1,
+    name: "Laptop",
+    price: 85000,
+    category: "Electronics",
+  },
+  {
+    id: 2,
+    name: "Keyboard",
+    price: 3500,
+    category: "Accessories",
+  },
+  {
+    id: 3,
+    name: "Mouse",
+    price: 1500,
+    category: "Accessories",
+  },
+  {
+    id: 4,
+    name: "Monitor",
+    price: 25000,
+    category: "Electronics",
+  },
+];
+```
+
+Then `.map()` was used to render each product:
+
+```jsx
+{products.map((product) => {
+  return (
+    <div className="product-card" key={product.id}>
+      <h2 className="product-name">{product.name}</h2>
+
+      <p className="product-category">{product.category}</p>
+
+      <p className="product-price">
+        Rs. {product.price.toLocaleString()}
+      </p>
+    </div>
+  );
+})}
+```
+
+---
+
+# 43. Understanding `toLocaleString()`
+
+JavaScript provides the `toLocaleString()` method to format numbers according to a locale.
+
+Example:
+
+```jsx
+const price = 85000;
+
+console.log(price.toLocaleString());
+```
+
+Output:
+
+```text
+85,000
+```
+
+In our product card:
+
+```jsx
+Rs. {product.price.toLocaleString()}
+```
+
+The price appears as:
+
+```text
+Rs. 85,000
+```
+
+This makes large numbers easier to read.
+
+---
+
+# 44. Dynamic Product Images
+
+We added an `image` property to each product object.
+
+Example:
+
+```jsx
+const products = [
+  {
+    id: 1,
+    name: "Laptop",
+    price: 85000,
+    category: "Electronics",
+    image: "product-image-url",
+  },
+];
+```
+
+Then we displayed the image dynamically:
+
+```jsx
+<img
+  className="product-image"
+  src={product.image}
+  alt={product.name}
+/>
+```
+
+### Important
+
+- `src={product.image}` gets the image URL from the current product object.
+- `alt={product.name}` provides alternative text describing the image.
+- Every product can have its own image.
+
+---
+
+# 45. Product Card UI
+
+We upgraded the Product List into a more realistic e-commerce card design.
+
+Each product card included:
+
+- Product image
+- Product category
+- Product name
+- Product price
+- Add to Cart button
+- Shopping cart icon
+
+Example JSX structure:
+
+```jsx
+<div className="product-card" key={product.id}>
+  <img
+    className="product-image"
+    src={product.image}
+    alt={product.name}
+  />
+
+  <div className="product-info">
+    <p className="product-category">{product.category}</p>
+
+    <h2 className="product-name">{product.name}</h2>
+
+    <p className="product-price">
+      Rs. {product.price.toLocaleString()}
+    </p>
+
+    <button className="cart-button">
+      <FaShoppingCart />
+      Add to Cart
+    </button>
+  </div>
+</div>
+```
+
+This combines array data, `.map()`, dynamic JSX, and CSS styling.
+
+---
+
+# 46. Using React Icons
+
+We used the `react-icons` package to add a shopping cart icon.
+
+### Installation
+
+```bash
+npm install react-icons
+```
+
+### Importing the Icon
+
+```jsx
+import { FaShoppingCart } from "react-icons/fa";
+```
+
+### Using the Icon
+
+```jsx
+<button className="cart-button">
+  <FaShoppingCart />
+  Add to Cart
+</button>
+```
+
+The `FaShoppingCart` component displays a Font Awesome shopping cart icon.
+
+---
+
+# 47. Add to Cart Button UI
+
+We created an Add to Cart button and styled it using Flexbox.
+
+Example:
+
+```css
+.cart-button {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #111827;
+  border-radius: 8px;
+  background-color: #111827;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+```
+
+### Important
+
+At this stage, the Add to Cart button is only UI.
+
+It does not actually add products to a cart yet.
+
+Actual cart functionality requires React state and event handling, which we will study in later concepts.
+
+---
+
+# 48. Product Card Hover Effect
+
+We added a hover effect to make the product cards feel interactive.
+
+Example:
+
+```css
+.product-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+```
+
+### How Does It Work?
+
+When the mouse moves over a product card:
+
+1. The card moves slightly upward.
+2. A subtle shadow appears.
+3. The transition makes the change smooth.
+
+We also used:
+
+```css
+.cart-button:active {
+  transform: scale(0.98);
+}
+```
+
+This slightly reduces the button size while it is being pressed.
+
+---
+
+# 49. Responsive Product Grid
+
+We made the Product List responsive using CSS Grid and a media query.
+
+### Desktop Layout
+
+```css
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+```
+
+This displays two product cards in each row.
+
+### Mobile Layout
+
+```css
+@media (max-width: 650px) {
+  .product-list {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+This changes the layout to one column on smaller screens.
+
+### Layout Concept
+
+```text
+Desktop:
+
+┌──────────┐  ┌──────────┐
+│ Product  │  │ Product  │
+└──────────┘  └──────────┘
+
+
+Mobile:
+
+┌──────────┐
+│ Product  │
+└──────────┘
+
+┌──────────┐
+│ Product  │
+└──────────┘
+```
+
+---
+
+# 50. Main Concepts Practiced in Rendering Lists
+
+### Simple Array
+
+```jsx
+const courses = ["HTML", "CSS", "JavaScript", "React"];
+```
+
+### `.map()`
+
+```jsx
+courses.map((course) => {
+  return <h3 key={course}>{course}</h3>;
+});
+```
+
+### `key` Prop
+
+```jsx
+key={course}
+```
+
+Or, when an ID exists:
+
+```jsx
+key={student.id}
+```
+
+### Array of Objects
+
+```jsx
+const students = [
+  { id: 101, name: "Sabeer", course: "HTML" },
+  { id: 102, name: "Ahmed", course: "CSS" },
+];
+```
+
+### Dot Notation
+
+```jsx
+student.name
+student.course
+student.id
+```
+
+### Dynamic Image
+
+```jsx
+<img src={product.image} alt={product.name} />
+```
+
+### Dynamic Price
+
+```jsx
+Rs. {product.price.toLocaleString()}
+```
+
+### Product Card
+
+```jsx
+<div className="product-card">
+  <img src={product.image} alt={product.name} />
+
+  <div className="product-info">
+    <p>{product.category}</p>
+    <h2>{product.name}</h2>
+    <p>Rs. {product.price.toLocaleString()}</p>
+    <button>Add to Cart</button>
+  </div>
+</div>
+```
+
+---
+
+# 51. Mental Model — Rendering Lists
+
+```text
+Array
+  ↓
+.map()
+  ↓
+Current Item
+  ↓
+Object Properties
+  ↓
+JSX Elements
+  ↓
+Unique key
+  ↓
+Rendered List
+  ↓
+CSS Styling
+  ↓
+User Interface
+```
+
+For example:
+
+```text
+products
+    ↓
+products.map()
+    ↓
+product
+    ↓
+product.name
+product.price
+product.category
+product.image
+    ↓
+Product Card
+    ↓
+Screen
+```
+
+---
+
+# 52. Quick Revision
+
+```jsx
+// Simple array
+const courses = ["HTML", "CSS", "JavaScript", "React"];
+
+// Render a list
+{courses.map((course) => {
+  return <h3 key={course}>{course}</h3>;
+})}
+
+// Array of objects
+const students = [
+  { id: 101, name: "Sabeer", course: "HTML" },
+  { id: 102, name: "Ahmed", course: "CSS" },
+];
+
+// Render an array of objects
+{students.map((student) => {
+  return (
+    <div key={student.id}>
+      <h3>{student.name}</h3>
+      <p>{student.course}</p>
+    </div>
+  );
+})}
+
+// Dynamic product data
+<p>{product.name}</p>
+<p>{product.category}</p>
+<p>Rs. {product.price.toLocaleString()}</p>
+
+// Dynamic image
+<img src={product.image} alt={product.name} />
+
+// Unique key
+key={product.id}
+```
+
+---
+
+# 53. Important Rules to Remember
+
+1. Use `.map()` to render multiple JSX elements from an array.
+2. `.map()` returns a new array and does not modify the original array.
+3. Every rendered list item should have a unique `key`.
+4. Prefer stable unique IDs for keys when available.
+5. React uses keys internally to track list items.
+6. `key` is not displayed to the user.
+7. Arrays of objects are common in real-world React applications.
+8. Use dot notation to access object properties.
+9. Use `{}` to display JavaScript values inside JSX.
+10. Dynamic images can be displayed using `src={product.image}`.
+11. `toLocaleString()` can format numbers for easier reading.
+12. CSS Grid is useful for arranging multiple cards.
+13. Media queries help make layouts responsive.
+14. A button with styling does not automatically have functionality.
+
+---
+
+## End of Today's Notes
+
+**Concept Completed:**
+
+- [x] Rendering Lists
+- [x] Rendering Simple Arrays
+- [x] `.map()`
+- [x] `key` Prop
+- [x] Array of Objects
+- [x] Dot Notation in List Data
+- [x] Student List Practice
+- [x] Product List Practice
+- [x] Dynamic Product Images
+- [x] `toLocaleString()`
+- [x] Product Card UI
+- [x] React Icons
+- [x] Add to Cart Button UI
+- [x] CSS Grid
+- [x] Hover Effects
+- [x] Responsive Product Cards
+
+**Next React Quick Start Concept:**
+
+Responding to Events
