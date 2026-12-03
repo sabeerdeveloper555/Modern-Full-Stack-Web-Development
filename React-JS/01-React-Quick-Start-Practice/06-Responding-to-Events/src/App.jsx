@@ -1,25 +1,30 @@
+import { useState } from "react";
+
 import "./App.css";
 
-function Button(props) {
+function Button() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
   return (
     <>
       <div className="container">
         <div className="button-container">
-          <button onClick={props.handleClick}>Click me</button>
+          <button onClick={handleClick}>Click {count} times</button>
         </div>
       </div>
     </>
   );
 }
 
-function App() {
-  function handleClick() {
-    console.log("Button clicked");
-  }
 
+function App() {
   return (
     <>
-      <Button handleClick={handleClick} />
+      <Button />
+      <Button />
     </>
   );
 }
