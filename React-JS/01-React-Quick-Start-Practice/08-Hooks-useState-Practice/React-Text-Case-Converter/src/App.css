@@ -1,0 +1,203 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f8f7f4;
+  color: #353535;
+}
+
+.app-container {
+  width: 85%;
+  max-width: 900px;
+  margin: 80px auto 40px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  overflow: hidden;
+}
+
+.app-header {
+  background-color: #bfdbf7;
+  padding: 25px 20px;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #102f4f;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 25px 40px 0;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid #9cc5e8;
+  border-radius: 12px;
+  outline: none;
+  font-size: 20px;
+  font-family: inherit;
+  color: #102f4f;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: #2684dc;
+}
+
+.input-group input::placeholder {
+  color: #a0aab5;
+}
+
+.text-converter-btn {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  padding: 0 40px;
+}
+
+.text-converter-btn button {
+  width: 32%;
+  padding: 14px 16px;
+  background-color: #2684e8;
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.text-converter-btn button:hover {
+  background-color: #176bc5;
+}
+
+.result-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 30px 40px 40px;
+  padding: 25px;
+  background-color: #eaf4ff;
+  border-radius: 12px;
+  border: 1px solid #c5def5;
+}
+
+.result-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #102f4f;
+}
+
+.result-text {
+  font-size: 20px;
+  color: #353535;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  min-height: 30px;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    width: 90%;
+    margin: 30px auto;
+  }
+
+  .app-title {
+    font-size: 30px;
+  }
+
+  .input-group {
+    padding: 30px 25px 0;
+  }
+
+  .input-group input {
+    font-size: 18px;
+    padding: 14px 16px;
+  }
+
+  .text-converter-btn {
+    padding: 0 25px;
+    gap: 12px;
+  }
+
+  .text-converter-btn button {
+    width: 50%;
+    font-size: 16px;
+    padding: 13px 10px;
+  }
+
+  .result-container {
+    margin: 25px 25px 30px;
+    padding: 20px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .app-container {
+    width: 90%;
+    margin: 20px auto;
+    border-radius: 12px;
+  }
+
+  .app-header {
+    padding: 22px 15px;
+  }
+
+  .app-title {
+    font-size: 24px;
+  }
+
+  .input-group {
+    padding: 25px 18px 0;
+  }
+
+  .input-group input {
+    font-size: 16px;
+    padding: 13px 14px;
+    border-radius: 10px;
+  }
+
+  .text-converter-btn {
+    gap: 10px;
+    padding: 0 18px;
+    margin-top: 18px;
+  }
+
+  .text-converter-btn button {
+    width: 50%;
+    padding: 12px 8px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  .result-container {
+    margin: 22px 18px 25px;
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .result-title {
+    font-size: 18px;
+  }
+
+  .result-text {
+    font-size: 16px;
+  }
+}
