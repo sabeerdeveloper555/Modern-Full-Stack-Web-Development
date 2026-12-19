@@ -2468,6 +2468,830 @@ key={product.id}
 - [x] Hover Effects
 - [x] Responsive Product Cards
 
-**Next React Quick Start Concept:**
+# 54. Responding to Events
 
-Responding to Events
+## What is Event Handling?
+
+Events are actions performed by users when interacting with a web application.
+
+Examples:
+
+- Clicking a button
+- Typing in an input field
+- Submitting a form
+- Moving the mouse over an element
+
+In React, we can respond to these events by declaring **event handler functions** inside our components.
+
+### Basic Example
+
+```jsx
+function MyButton() {
+  function handleClick() {
+    alert("You clicked me!");
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Click me
+    </button>
+  );
+}
+```
+
+### How Does This Work?
+
+**1. Declare an event handler function:**
+
+```jsx
+function handleClick() {
+  alert("You clicked me!");
+}
+```
+
+This function contains the code that should execute when the button is clicked.
+
+**2. Pass the function to the event:**
+
+```jsx
+<button onClick={handleClick}>
+  Click me
+</button>
+```
+
+Here:
+
+- `onClick` is a React event handler prop.
+- `handleClick` is the function we want React to execute.
+- React calls this function when the user clicks the button.
+
+### Important: Function Reference vs Function Invocation
+
+Correct:
+
+```jsx
+<button onClick={handleClick}>
+  Click me
+</button>
+```
+
+Incorrect:
+
+```jsx
+<button onClick={handleClick()}>
+  Click me
+</button>
+```
+
+**Why?**
+
+`onClick={handleClick}` passes the function to React. React calls it when the button is clicked.
+
+`onClick={handleClick()}` invokes the function immediately instead of passing its reference.
+
+### Key Things to Remember
+
+- Event handler functions are declared inside components.
+- Use camelCase event names, such as `onClick`.
+- Pass the function reference without parentheses.
+- React calls the event handler when the corresponding event occurs.
+
+---
+
+# 55. Updating the Screen with State
+
+## What is State?
+
+Sometimes a component needs to remember information and display it on the screen.
+
+For example:
+
+- Counting button clicks
+- Tracking whether something is completed
+- Remembering a selected option
+
+React provides **state** to store information that can change over time.
+
+### Step 1: Import useState
+
+First, import `useState` from React:
+
+```jsx
+import { useState } from "react";
+```
+
+### Step 2: Declare a State Variable
+
+```jsx
+function MyButton() {
+  const [count, setCount] = useState(0);
+
+  // ...
+}
+```
+
+The `useState` Hook provides two things:
+
+| Value | Purpose |
+|---|---|
+| `count` | Stores the current state value |
+| `setCount` | Function used to update the state |
+
+### Understanding the Syntax
+
+```jsx
+const [count, setCount] = useState(0);
+```
+
+- `useState(0)` initializes the state with `0`.
+- `count` contains the current state value.
+- `setCount` updates the state.
+
+The convention is:
+
+```jsx
+const [something, setSomething] = useState(initialValue);
+```
+
+### Step 3: Update State with an Event
+
+```jsx
+function MyButton() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Clicked {count} times
+    </button>
+  );
+}
+```
+
+### How Does It Work?
+
+Initially:
+
+```jsx
+const [count, setCount] = useState(0);
+```
+
+The initial value of `count` is `0`.
+
+When the user clicks the button:
+
+```jsx
+setCount(count + 1);
+```
+
+React receives the updated state value.
+
+The counter changes:
+
+```text
+Initial Value: 0
+
+First Click: 1
+
+Second Click: 2
+
+Third Click: 3
+```
+
+### What is Re-rendering?
+
+Calling `setCount` tells React to call the component function again.
+
+This process is called a **re-render**.
+
+During the re-render:
+
+1. React gets the updated state.
+2. The component function runs again.
+3. The updated value is used in JSX.
+4. React updates the displayed UI.
+
+### Important: State vs Normal Variable
+
+State is different from an ordinary JavaScript variable.
+
+Updating a state variable through its setter tells React to re-render the component.
+
+```jsx
+const [count, setCount] = useState(0);
+```
+
+Use `setCount` to update the state instead of directly assigning a new value to `count`.
+
+---
+
+## Independent State in Multiple Components
+
+If we render the same component multiple times, each instance gets its own independent state.
+
+### Example
+
+```jsx
+import { useState } from "react";
+
+export default function MyApp() {
+  return (
+    <div>
+      <h1>Counters that update separately</h1>
+      <MyButton />
+      <MyButton />
+    </div>
+  );
+}
+
+function MyButton() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Clicked {count} times
+    </button>
+  );
+}
+```
+
+### Understanding Independent State
+
+Both buttons start with their own count:
+
+```text
+Button 1: 0
+Button 2: 0
+```
+
+When we click Button 1:
+
+```text
+Button 1: 1
+Button 2: 0
+```
+
+When we click Button 2:
+
+```text
+Button 1: 1
+Button 2: 1
+```
+
+Each `MyButton` instance remembers its own count.
+
+### Important Concept
+
+Each component instance has its own state when the state is declared inside that component.
+
+---
+
+# 56. Using Hooks
+
+## What are Hooks?
+
+Functions starting with `use` are called **Hooks**.
+
+`useState` is a built-in Hook provided by React.
+
+React provides other built-in Hooks, and developers can also create their own Hooks by combining existing ones.
+
+### Example
+
+```jsx
+import { useState } from "react";
+
+function MyButton() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Clicked {count} times
+    </button>
+  );
+}
+```
+
+### Rules of Hooks
+
+Hooks have some restrictions.
+
+**Rule 1: Call Hooks at the top level of components or other Hooks.**
+
+Correct:
+
+```jsx
+function MyComponent() {
+  const [count, setCount] = useState(0);
+
+  return <h1>{count}</h1>;
+}
+```
+
+**Rule 2: Do not call Hooks inside conditions or loops.**
+
+Incorrect:
+
+```jsx
+function MyComponent() {
+  if (true) {
+    const [count, setCount] = useState(0);
+  }
+
+  return <h1>Hello</h1>;
+}
+```
+
+### What if we need useState inside a condition or loop?
+
+According to the React Quick Start documentation, extract a new component and put the Hook inside that component.
+
+### Key Things to Remember
+
+- Functions starting with `use` are called Hooks.
+- `useState` is a built-in React Hook.
+- Call Hooks at the top level of components or other Hooks.
+- Do not call Hooks inside conditions or loops.
+
+---
+
+# 57. Sharing Data Between Components
+
+## What is Sharing Data Between Components?
+
+Sometimes multiple components need to share the same data and update together.
+
+For example, imagine two buttons displaying the same counter.
+
+When we click either button, both buttons should display the updated count.
+
+To achieve this, we can use a concept called **Lifting State Up**.
+
+---
+
+## Understanding the Problem: Independent State
+
+Previously, we created two buttons, and each button had its own independent state.
+
+```jsx
+function MyButton() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Clicked {count} times
+    </button>
+  );
+}
+```
+
+If we render two buttons:
+
+```jsx
+function MyApp() {
+  return (
+    <>
+      <MyButton />
+      <MyButton />
+    </>
+  );
+}
+```
+
+Each button maintains its own count.
+
+```text
+Button 1: 0
+Button 2: 0
+```
+
+Clicking Button 1:
+
+```text
+Button 1: 1
+Button 2: 0
+```
+
+Only the clicked button updates.
+
+---
+
+## What is Lifting State Up?
+
+**Lifting State Up** means moving state from individual child components to their closest common parent component.
+
+This allows multiple child components to share the same state.
+
+### Before Lifting State Up
+
+```text
+             MyApp
+               |
+        ┌──────┴──────┐
+        |             |
+     MyButton      MyButton
+     count: 0       count: 0
+```
+
+Each button has its own state.
+
+### After Lifting State Up
+
+```text
+             MyApp
+          count: 0
+               |
+        ┌──────┴──────┐
+        |             |
+     MyButton      MyButton
+     count: 0       count: 0
+```
+
+Now the parent owns the state and shares it with both children.
+
+---
+
+## Step 1: Move State to the Parent Component
+
+Previously, `useState` was inside `MyButton`.
+
+Now we move it into `MyApp`.
+
+```jsx
+import { useState } from "react";
+
+export default function MyApp() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    <div>
+      <h1>Counters that update together</h1>
+      <MyButton />
+      <MyButton />
+    </div>
+  );
+}
+
+function MyButton() {
+  // State has been moved to MyApp.
+}
+```
+
+Now `MyApp` owns the state and the click handler.
+
+However, the child buttons cannot directly access these parent variables.
+
+We need to pass them as props.
+
+---
+
+## Step 2: Pass State and Event Handler Through Props
+
+```jsx
+export default function MyApp() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    <div>
+      <h1>Counters that update together</h1>
+
+      <MyButton count={count} onClick={handleClick} />
+
+      <MyButton count={count} onClick={handleClick} />
+    </div>
+  );
+}
+```
+
+### Understanding Props
+
+We are passing two props to each `MyButton`.
+
+**1. count**
+
+```jsx
+count={count}
+```
+
+The parent passes its current count value to the child.
+
+**2. onClick**
+
+```jsx
+onClick={handleClick}
+```
+
+The parent passes its event handler function to the child.
+
+The information passed from a parent component to a child component is called **props**.
+
+---
+
+## Step 3: Receive Props in the Child Component
+
+Now update `MyButton` to receive the props from its parent.
+
+```jsx
+function MyButton({ count, onClick }) {
+  return (
+    <button onClick={onClick}>
+      Clicked {count} times
+    </button>
+  );
+}
+```
+
+Here:
+
+- `count` receives the parent's current count.
+- `onClick` receives the parent's event handler function.
+- `onClick={onClick}` connects the button click event to the parent's function.
+
+---
+
+## Complete Example: Counters That Update Together
+
+```jsx
+import { useState } from "react";
+
+export default function MyApp() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+  }
+
+  return (
+    <div>
+      <h1>Counters that update together</h1>
+
+      <MyButton count={count} onClick={handleClick} />
+
+      <MyButton count={count} onClick={handleClick} />
+    </div>
+  );
+}
+
+function MyButton({ count, onClick }) {
+  return (
+    <button onClick={onClick}>
+      Clicked {count} times
+    </button>
+  );
+}
+```
+
+---
+
+## How Does the Complete Example Work?
+
+**1. App owns the state:**
+
+```jsx
+const [count, setCount] = useState(0);
+```
+
+The initial count is `0`.
+
+**2. App declares the event handler:**
+
+```jsx
+function handleClick() {
+  setCount(count + 1);
+}
+```
+
+This function updates the parent's count.
+
+**3. App passes the state and function to both children:**
+
+```jsx
+<MyButton count={count} onClick={handleClick} />
+<MyButton count={count} onClick={handleClick} />
+```
+
+Both buttons receive the same count and event handler.
+
+**4. Button receives the props:**
+
+```jsx
+function MyButton({ count, onClick }) {
+```
+
+**5. Button displays the count and uses the event handler:**
+
+```jsx
+<button onClick={onClick}>
+  Clicked {count} times
+</button>
+```
+
+**6. When either button is clicked:**
+
+- The parent's `handleClick` function executes.
+- `setCount` updates the parent's state.
+- React re-renders the parent component.
+- The updated count is passed to both child components.
+- Both buttons display the same updated count.
+
+### Visual Flow
+
+```text
+          App Component
+                |
+         useState(0)
+                |
+          handleClick()
+                |
+        setCount(count + 1)
+                |
+         Updated Parent State
+                |
+        ┌───────┴───────┐
+        |               |
+     Button 1        Button 2
+        |               |
+     count prop      count prop
+        |               |
+        └───────┬───────┘
+                |
+        Both UI Updates
+```
+
+---
+
+## Independent State vs Shared State
+
+| Independent State | Shared State |
+|---|---|
+| State is inside each child | State is inside the common parent |
+| Each child has its own value | Children receive the same value |
+| Clicking one updates only that child | Clicking either updates both |
+| Separate state instances | One shared state |
+
+### Important Concepts
+
+- The parent component owns the shared state.
+- Child components receive data through props.
+- Event handler functions can also be passed through props.
+- A child can trigger a parent function through an event handler prop.
+- When parent state changes, React re-renders and passes the updated value to its children.
+- This process is called **Lifting State Up**.
+
+---
+
+# 58. Important Concepts Learned
+
+### Responding to Events
+
+```jsx
+function handleClick() {
+  alert("Button clicked!");
+}
+
+<button onClick={handleClick}>Click me</button>
+```
+
+Event handlers allow React components to respond to user actions.
+
+### State with useState
+
+```jsx
+const [count, setCount] = useState(0);
+```
+
+Stores information that can change over time.
+
+### Updating State
+
+```jsx
+setCount(count + 1);
+```
+
+Updates the state and triggers a re-render.
+
+### Independent State
+
+Each component instance can maintain its own state.
+
+### Using Hooks
+
+Functions starting with `use` are called Hooks.
+
+### Sharing State
+
+Move state to the closest common parent when multiple components need to share it.
+
+### Passing Props
+
+```jsx
+<MyButton count={count} onClick={handleClick} />
+```
+
+Passes data and functions from parent to child.
+
+### Receiving Props
+
+```jsx
+function MyButton({ count, onClick }) {
+```
+
+Allows the child component to access the values passed by its parent.
+
+---
+
+# 59. Short Revision
+
+```jsx
+// Import useState
+import { useState } from "react";
+
+// Event handler
+function handleClick() {
+  alert("Button clicked!");
+}
+
+// Event handling
+<button onClick={handleClick}>Click me</button>
+
+// Declare state
+const [count, setCount] = useState(0);
+
+// Update state
+setCount(count + 1);
+
+// Display state
+<p>{count}</p>
+
+// Pass props
+<MyButton count={count} onClick={handleClick} />
+
+// Receive props
+function MyButton({ count, onClick }) {
+  return (
+    <button onClick={onClick}>
+      Clicked {count} times
+    </button>
+  );
+}
+```
+
+---
+
+# 60. Concepts Completed
+
+- [x] Responding to Events
+- [x] Event Handler Functions
+- [x] `onClick`
+- [x] Function Reference vs Function Invocation
+- [x] Updating the Screen
+- [x] State with `useState`
+- [x] `count` and `setCount`
+- [x] Updating State
+- [x] Re-rendering
+- [x] Independent State in Multiple Components
+- [x] Using Hooks
+- [x] Rules of Hooks
+- [x] Sharing Data Between Components
+- [x] Lifting State Up
+- [x] Passing State Through Props
+- [x] Passing Event Handlers Through Props
+- [x] Shared Counter Practice
+
+---
+
+## React Quick Start Progress
+
+**Completed Concepts:**
+
+- [x] Creating and Nesting Components
+- [x] Writing Markup with JSX
+- [x] Adding Styles
+- [x] Displaying Data
+- [x] Conditional Rendering
+- [x] Rendering Lists
+- [x] Responding to Events
+- [x] Updating the Screen
+- [x] Using Hooks
+- [x] Sharing Data Between Components
+
+**Next:** Continue with the next section of the official React learning material when ready.
